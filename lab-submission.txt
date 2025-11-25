@@ -1,0 +1,141 @@
+﻿Lab 2
+1. Containerize an application
+* Finish building 
+  
+
+* List all image
+  
+
+* Start an app container
+  
+
+
+
+2. Update the application
+* Finish building
+  
+
+* Application run
+  
+
+  
+
+3. Share the application
+  
+
+  
+
+* Push to Repo
+  
+
+  
+
+* Pull image to dockerplay
+  
+
+* Open Port 3000
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Summary all command:
+  
+
+4. Persist the DB
+* Start an Alpine container and create an file
+  
+
+* Check error
+  
+
+* Create the volume and start the container
+  
+
+* Result UI locally
+  
+
+Summary Command
+  
+
+
+
+5. Use bind mounts
+* Start interact with ubuntu container and bind mounts your current host directory into the container at /src
+  
+
+6. Multi-container apps
+* Build network and configure to mysql  
+* Exe  
+* Show database 
+  
+
+   * Connect to mysql
+  
+
+   * Run app with SQL
+  
+
+   7. Use Docker Compose
+   * File Compose.yaml
+  
+
+   * Follow 
+  
+
+   * Check data
+  
+
+
+
+   8. Image-building best practices
+   * Update Dockerfile
+  
+
+   * Build New images
+  
+
+Summary:
+Through this Docker lab I learned how to containerize a full stack Node.js application with MySQL while applying modern DevOps practices. The journey started with creating a production ready Dockerfile using the lightweight node lts alpine image and arranging the layers in a way that improves caching by placing the copy of package json and yarn lock before installing dependencies with the production flag to remove development packages. I also realized how useful a proper dockerignore file is because excluding folders such as node modules coverage reports and git history helps reduce the image size and improves overall security.
+A major part of the learning experience came from using Docker Compose for multi container orchestration. I configured a compose yaml file that automatically creates networks manages service dependencies between the Node.js service and the MySQL database and allows both services to communicate using service names through internal DNS resolution. During the lab I faced some Windows PowerShell issues and discovered that the backslash line continuation does not work and must be replaced with the backtick symbol while Docker Compose avoids this issue entirely because all configuration happens in a single file.
+This lab strengthened my understanding of data persistence using named volumes such as todo mysql data for the database and it helped me use environment variables correctly while keeping internal communication secure without exposing unnecessary ports. Tasks that once required multiple manual docker run commands network creation and environment setup can now be completed with one simple docker compose up command which makes onboarding easy and ensures a consistent environment for development testing and production.
+The experience also connected naturally with my earlier CI CD work from kim sovannrath lab1 because Docker images can be used in GitHub Actions pipelines to ensure that tests run in environments identical to production instead of relying on individual developer machines. Through this lab I gained a clear understanding of how Docker solves the problem where applications behave differently on different computers by packaging the full runtime environment including the Node.js version dependencies configuration and application code into containers that behave consistently everywhere. This transforms deployment from a slow manual and error prone workflow into a reliable and automated process that supports real world DevOps practices.
